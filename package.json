@@ -1,0 +1,161 @@
+{
+  "name": "node-red-node-committer-autofill",
+  "version": "1.0.0",
+  "description": "Node-RED editor plugin that auto-fills committer info in Git nodes based on the current Node-RED user session.",
+  "author": "Jhanel Ayson",
+  "keywords": [
+    "node-red",
+    "node-red-plugin",
+    "node-red-committer",
+    "node-red-editor"
+  ],
+  "license": "ISC",
+  "private": false,
+  "scripts": {
+    "dev:prepare": "husky install",
+    "coverage": "jest --coverage",
+    "test": "jest",
+    "test:debug": "jest --detectOpenHandles"
+  },
+  "node-red": {
+    "plugins": {
+      "node-red-node-committer-autofill": "plugin.html"
+    },
+    "nodes": {
+      "node-red-node-committer-autofill": "index.js"
+    }
+  },
+  "jest": {
+    "verbose": true,
+    "testMatch": [
+      "**/test/*.js?(x)"
+    ],
+    "reporters": [
+      "default",
+      [
+        "jest-junit",
+        {
+          "outputDirectory": ".",
+          "outputName": "test-results.xml"
+        }
+      ]
+    ],
+    "coverageReporters": [
+      "cobertura",
+      "text"
+    ],
+    "transform": {
+      "^.+\\.jsx?$": "babel-jest"
+    }
+  },
+  "eslintConfig": {
+    "parserOptions": {
+      "sourceType": "script",
+      "ecmaVersion": 2020,
+      "ecmaFeatures": {
+        "globalReturn": true
+      }
+    },
+    "env": {
+      "es2021": true,
+      "node": true,
+      "browser": true,
+      "commonjs": true,
+      "jest": true
+    },
+    "extends": [
+      "airbnb-base",
+      "plugin:cypress/recommended",
+      "plugin:chai-friendly/recommended"
+    ],
+    "plugins": [
+      "node",
+      "security",
+      "prettier"
+    ],
+    "rules": {
+      "curly": [
+        "error",
+        "all"
+      ],
+      "semi": [
+        "error",
+        "never"
+      ],
+      "comma-dangle": [
+        "error",
+        "never"
+      ],
+      "arrow-parens": [
+        "error",
+        "as-needed"
+      ],
+      "sort-imports": [
+        "error",
+        {
+          "ignoreMemberSort": true,
+          "ignoreDeclarationSort": true
+        }
+      ],
+      "no-param-reassign": [
+        "error",
+        {
+          "props": false
+        }
+      ],
+      "no-plusplus": [
+        "error",
+        {
+          "allowForLoopAfterthoughts": true
+        }
+      ],
+      "no-bitwise": [
+        "error",
+        {
+          "allow": [
+            "~"
+          ]
+        }
+      ],
+      "jest/no-disabled-tests": "warn",
+      "jest/no-focused-tests": "error",
+      "jest/no-identical-title": "error",
+      "jest/prefer-to-have-length": "warn",
+      "jest/valid-expect": "error"
+    },
+    "globals": {
+      "logger": true,
+      "kantan": true,
+      "logToDB": true,
+      "configs": true,
+      "msg": true
+    }
+  },
+  "dependencies": {},
+  "optionalDependencies": {},
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "concurrently": "^7.2.2",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb-base": "^14.1.0",
+    "eslint-plugin-import": "^2.20.2",
+    "eslint-plugin-jest": "^28.11.0",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-prettier": "^3.3.0",
+    "eslint-plugin-security": "^1.4.0",
+    "husky": "8.0.3",
+    "jest-junit": "^16.0.0",
+    "node-red": "^4.0.0",
+    "node-red-node-test-helper": "^0.3.5",
+    "nyc": "^15.1.0",
+    "prettier": "^2.2.1",
+    "prettier-eslint": "^12.0.0",
+    "wait-on": "^6.0.1"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
