@@ -1,4 +1,4 @@
-# node-red-contrib-autofill-committer
+# node-red-node-committer-autofill
 
 A Node-RED plugin that automatically fills Git committer details (name, email, username, org) for new users by looking them up from LDAP, GitHub, GitLab, a custom HTTP API, or directly from `msg.payload`.
 
@@ -8,7 +8,7 @@ A Node-RED plugin that automatically fills Git committer details (name, email, u
 
 ```bash
 # From your Node-RED user directory (usually ~/.node-red)
-npm install node-red-contrib-autofill-committer
+npm install node-red-node-committer-autofill
 ```
 
 Or via the Node-RED Palette Manager: search for **autofill-committer**.

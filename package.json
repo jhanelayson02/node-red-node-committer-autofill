@@ -1,6 +1,6 @@
 {
   "name": "node-red-node-committer-autofill",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Node-RED editor plugin that auto-fills committer info in Git nodes based on the current Node-RED user session.",
   "author": "Jhanel Ayson",
   "keywords": [
